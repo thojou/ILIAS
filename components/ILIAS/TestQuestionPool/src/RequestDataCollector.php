@@ -82,6 +82,10 @@ class RequestDataCollector implements RequestDataCollectorInterface
                 /** @var UploadedFileInterface $file */
                 $file = $uploaded_files[$index];
 
+                if ($file->getError() !== UPLOAD_ERR_OK) {
+                    return null;
+                }
+
                 // same identifier as used by the FileUpload service for its results
                 return $file->getStream()->getMetadata('uri');
             }
